@@ -1,1 +1,1 @@
-# Group-7-module-5-summative-lab
+# In this course, you will learn how to build upon your neural network foundation. Master normalization and regularization techniques to optimize your models. Learn about Convolutional Neural Networks (CNNs) for powerful image classification. Explore Recurrent Neural Networks (RNNs) and unlock their potential for forecasting and sequence data analysis. Finally, unveil the cutting-edge world of transformers and BERT, culminating in a project that showcases your expertise in building an advanced neural network application.
