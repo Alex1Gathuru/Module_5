@@ -1,3 +1,81 @@
 03_Process_Modeling_Time_Series_Data
 
 Modeling time series data follows a structured process that ensures meaningful insights can be extracted before applying predictive techniques. Below is a step-by-step outline of the overall process, from data preparation to model evaluation.
+
+Step 1: Data Collection and Preparation
+Before applying any time series model, the first step is to collect, clean, and preprocess the data. This involves:
+
+Gathering time-stamped data from relevant sources (e.g., financial transactions, sensor readings, sales records).
+Handling missing values using interpolation or imputation techniques.
+Ensuring the data is correctly indexed using a DatetimeIndex to allow time-based operations.
+
+Step 2: Exploratory Data Analysis (EDA) and Visualization
+Understanding the structure of the time series helps in selecting appropriate models. This includes:
+
+Plotting the data using line charts to detect trends, seasonality, and anomalies.
+Using histograms and box plots to analyze distribution and outliers.
+Checking for stationarity by visualizing rolling statistics (mean and variance over time).
+
+Step 3: Identifying Time Series Properties
+Before modeling, key characteristics of the time series must be determined:
+
+Trend: Long-term increase or decrease in the data.
+Seasonality: Recurring patterns at regular intervals.
+Stationarity: If statistical properties (mean, variance) change over time.
+Common tests:
+
+Dickey-Fuller Test: Determines whether the time series is stationary.
+Autocorrelation Function (ACF) & Partial Autocorrelation Function (PACF): Identify dependencies between observations.
+
+Step 4: Transforming and Preparing Data for Modeling
+To ensure models perform optimally, time series data often needs preprocessing:
+
+Differencing to remove trends and make the data stationary.
+Log transformations to stabilize variance.
+Seasonal decomposition to separate trend, seasonal, and residual components.
+
+Step 5: Selecting and Applying Time Series Models
+The appropriate model depends on the characteristics identified:
+
+White Noise Model: If no pattern exists.
+Random Walk Model: If values depend on past values plus randomness.
+Autoregressive (AR) Model: If past values influence future values.
+Moving Average (MA) Model: If past errors affect predictions.
+ARMA (AutoRegressive Moving Average): If a combination of AR and MA is needed.
+ARIMA (AutoRegressive Integrated Moving Average): If differencing is required to handle non-stationary data.
+SARIMA (Seasonal ARIMA): If seasonality needs to be incorporated.
+
+Step 6: Evaluating Model Performance
+Once a model is trained, its accuracy must be assessed using performance metrics:
+
+Mean Absolute Error (MAE) – Measures average absolute prediction error.
+Root Mean Squared Error (RMSE) – Penalizes large prediction errors.
+AIC/BIC (Akaike/Bayesian Information Criteria) – Helps in model selection by balancing accuracy and complexity.
+
+Step 7: Forecasting and Decision-Making
+After validating the model, it can be used to generate forecasts for business decisions.
+
+Implementing models in real-world applications (e.g., predicting future sales, energy usage, patient admissions).
+Adjusting forecasts based on new data and re-evaluating models periodically.
+Automating the forecasting process for continuous decision-making.
+
+Conceptualize Modeling Time Series Data
+
+Term	                Definition	                                                        Example	                                                          Python Code
+Time Series Data	A sequence of data points collected over time at regular intervals.	Daily stock prices, hourly temperature readings, monthly sales figures.	df['date'] = pd.to_datetime(df['date'])df.set_index('date', inplace=True)
+Trend	A long-term increase or decrease in the data over time.	Rising global temperatures over decades.	df['rolling_mean'] = df['value'].rolling(window=12).mean()
+Seasonality	Recurring patterns in data at fixed intervals (e.g., daily, weekly, yearly).	Increased retail sales every December due to holiday shopping.	import statsmodels.api as smdecomposed = sm.tsa.seasonal_decompose(df['value'], model='additive', period=12)
+Stationary	A property where statistical characteristics (mean, variance) remain constant.	A detrended version of stock prices that fluctuates around a stable mean.	from statsmodels.tsa.stattools import adfulleradfuller(df['value'])
+White Noise Model	A time series with random fluctuations and no predictable pattern.	Daily fluctuations in sensor readings with no apparent trend or seasonality.	np.random.normal(0, 1, size=100)
+Random Walk Model	A time series where each value is the sum of the previous value and random noise.	Stock price movements where today's price is influenced by yesterday's.	df['random_walk'] = df['random_walk'].shift(1) + np.random.normal(0, 1, len(df))
+Autocorrelation (ACF)	Measures the relationship between a time series and its past values.	Identifying how past sales influence future sales.	from statsmodels.graphics.tsaplots import plot_acfplot_acf(df['value'], lags=20)
+Partial Autocorrelation (PACF)	Measures the direct effect of past values while controlling for other lags.	Determining the impact of sales two weeks ago on current sales.	from statsmodels.graphics.tsaplots import plot_pacfplot_pacf(df['value'], lags=20)
+Autoregressive (AR) Model	Uses past values to predict future values in a time series.	Forecasting electricity demand based on prior daily usage.	from statsmodels.tsa.arima.model import ARIMAmodel = ARIMA(df['value'], order=(2,0,0)).fit()
+Moving Average (MA) Model	Uses past errors (random shocks) to predict future values.	Adjusting sales forecasts based on past forecasting errors.	model = ARIMA(df['value'], order=(0,0,2)).fit()
+ARMA Model	A combination of AR and MA models used for stationary time series forecasting	Predicting website traffic using past traffic trends and noise adjustments.	model = ARIMA(df['value'], order=(2,0,2)).fit()
+ARIMA Model	An extension of ARMA that includes differencing to handle non-stationary data.	Forecasting airline passenger counts by accounting for long-term trends.	model = ARIMA(df['value'], order=(2,1,2)).fit()
+SARIMA Model	An ARIMA model that incorporates seasonal patterns.	Forecasting monthly electricity consumption with seasonal peaks in summer.	from statsmodels.tsa.statespace.sarimax import SARIMAXmodel = SARIMAX(df['value'], order=(2,1,2), seasonal_order=(1,1,1,12)).fit()
+Differencing	A transformation technique that subtracts previous values to remove trends.	Converting cumulative sales data into daily sales figures.	df['differenced'] = df['value'].diff()
+Dickey-Fuller Test	A statistical test to check for stationarity in a time series.	Testing whether a stock price index has a stationary trend.	from statsmodels.tsa.stattools import adfulleradfuller(df['value'])
+Forecasting	Using past data to predict future values in a time series.	Predicting next month’s product demand to optimize inventory.	forecast = model.forecast(steps=30)
+
