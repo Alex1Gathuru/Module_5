@@ -1,0 +1,25 @@
+02_Example_Exploring_Time_Series_Data
+
+
+Scenario: Forecasting Ride Demand for a Ride-Share Company
+As a junior data scientist at SwiftRide, a ride-sharing company, you have been assigned the task of analyzing and forecasting ride demand in New York City. The company aims to optimize driver availability, reduce wait times, and improve customer satisfaction by anticipating peak demand periods. To accomplish this, you follow a structured process for exploring time series data, applying key techniques to prepare, analyze, and model ride request trends.
+
+1. Data Collection and Cleaning
+Over three years, SwiftRide accumulated ride-request timestamps for New York City. When you first examined the raw data, you found missing timestamps, duplicate entries, and irregular recording intervals. To address these issues, you converted every timestamp into a standardized datetime format, applied interpolation methods to fill gaps, and then aggregated the cleansed records into hourly ride-count intervals. This produced a consistent, well-structured time series suitable for analysis.
+
+2. Exploratory Visualization
+Next, you created line plots to trace ride-volume changes over time. These graphs revealed clear daily peaks during morning and evening rush hours, weekly patterns characterized by higher weekend demand, and notable seasonal spikes around holidays and the summer months. To understand the distribution of ride counts, you generated histograms and box plots, which showed that demand is heavily skewed and punctuated by extreme surges—often driven by major events like concerts or sporting games.
+
+3. Stationarity and Transformation
+To assess the underlying trend, you computed a rolling mean, which confirmed a steady increase in overall ride volume, reflecting SwiftRide’s growing customer base. An Augmented Dickey-Fuller test then revealed that the series was non-stationary due to this upward trend. To prepare the data for modeling, you first applied differencing to remove the long-term trend, and then used a logarithmic transformation to stabilize the variance caused by occasional demand spikes. A follow-up Dickey-Fuller test verified that these adjustments successfully achieved stationarity.
+
+4. Time-Series Decomposition
+You decomposed the stationary series into its three core components: trend, seasonality, and residual noise. The trend component illuminated the long-term growth trajectory, seasonality captured the regular daily and weekly demand cycles, and the residuals isolated irregular fluctuations—such as those triggered by sudden weather changes or unplanned citywide events. By understanding each component, SwiftRide’s operations team can align marketing efforts with predictable peaks and prepare contingency plans for unexpected surges.
+
+5. Feature Engineering and Data Splitting
+To enrich your forecasting models, you engineered a set of explanatory features. These included time-based attributes like hour of day, day of week, and month, as well as lagged ride-count features (for example, the number of rides in the previous hour or same hour on the previous day). You then partitioned the dataset into training and testing subsets to facilitate robust model evaluation.
+
+6. Forecasting and Deployment
+Finally, you evaluated several forecasting approaches, including classic statistical methods such as ARIMA. After comparing performance metrics on the test set, SwiftRide selected your ARIMA-based model for integration into its dispatch system. This integration enables proactive driver allocation ahead of anticipated demand surges, thereby optimizing driver availability, reducing rider wait times, and enhancing overall customer satisfaction.
+
+By following this structured process, you successfully explored and modeled time series data to solve a real-world problem in the ride-sharing industry. Through effective data management, visualization, decomposition, and forecasting, SwiftRide can now anticipate demand surges, allocate drivers more efficiently, and enhance customer experience. This project highlights the vital role of time series analysis in driving data-driven decision-making across industries.
