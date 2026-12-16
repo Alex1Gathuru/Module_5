@@ -1,1 +1,3 @@
 03_Process_Modeling_Time_Series_Data
+
+Modeling time series data follows a structured process that ensures meaningful insights can be extracted before applying predictive techniques. Below is a step-by-step outline of the overall process, from data preparation to model evaluation.
