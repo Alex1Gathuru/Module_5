@@ -1,1 +1,29 @@
 04_Summary_Modeling_Time_Series_Data
+
+Terms Recap
+Time Series Data – Data collected over time at regular intervals.
+Trend – A long-term increase or decrease in the data.
+Seasonality – Recurring patterns that occur at fixed intervals.
+Stationarity – A property where statistical characteristics remain constant over time.
+Autocorrelation (ACF) & Partial Autocorrelation (PACF) – Tools to identify dependencies in time series data.
+White Noise & Random Walk Models – Baseline time series models for randomness and non-stationary behavior.
+AR, MA, and ARMA Models – Models that use past values and forecast errors for prediction.
+ARIMA & SARIMA Models – Advanced models that account for trends and seasonality using differencing techniques.
+Dickey-Fuller Test – A statistical test used to determine stationarity.
+
+Key Concepts
+Time Series Characteristics: Time-dependent data often contains trends, seasonality, and autocorrelations that must be analyzed before modeling.
+Model Selection: Choosing between AR, MA, ARMA, ARIMA, or SARIMA models depends on whether the data is stationary and exhibits seasonality.
+Transformations & Preprocessing: Differencing, log transformations, and seasonal decomposition help prepare data for accurate modeling.
+Forecasting & Evaluation: After fitting a model, metrics such as RMSE, MAE, and AIC/BIC are used to assess accuracy.
+Real-World Applications: Time series models are widely used in finance (stock price prediction), healthcare (patient admissions forecasting), retail (demand forecasting), and energy (electricity consumption prediction).
+
+
+Brief Process Overview
+1. Data Collection & Preparation – Gather and clean time-stamped data.
+2. Exploratory Data Analysis (EDA) – Visualize trends, seasonality, and anomalies.
+3. Identifying Time Series Properties – Check for stationarity and analyze autocorrelations.
+4. Transforming Data – Apply differencing, log transformations, and seasonal decomposition.
+5. Model Selection & Fitting – Choose AR, MA, ARMA, ARIMA, or SARIMA based on data characteristics.
+6. Model Evaluation – Use error metrics to assess model accuracy.
+7. Forecasting & Decision-Making – Deploy models to generate future predictions for business insights.
