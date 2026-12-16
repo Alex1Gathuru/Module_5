@@ -1,0 +1,26 @@
+04_Summary_Exploring_Time_Series_Data
+
+Terms Recap
+Time Series Data: Observations recorded sequentially over time, where past values influence future values and temporal dependencies are significant.
+Trend: The long-term directional change in a time series, reflecting an overall increase or decrease over an extended period.
+Seasonality: Repeating patterns or cycles in the data that occur at fixed, regular intervals (e.g., daily, weekly, or yearly).
+Stationarity: A property of a time series whereby its statistical characteristics—such as mean, variance, and autocorrelation—remain constant over time; often required for reliable forecasting models.
+Time Series Decomposition: The process of breaking a time series into its constituent components—trend, seasonal, and residual—to simplify analysis of the underlying patterns.
+
+Key Concepts
+Managing time series data involves handling missing values, ensuring timestamps are formatted correctly, and structuring datasets for analysis. Visualization techniques such as line plots, histograms, and box plots are essential for detecting trends and seasonality. Since many statistical models assume stationarity, techniques like differencing, rolling mean subtraction, and log transformations are used to remove trends and stabilize variance. Time series decomposition further enhances interpretability by isolating different data components, enabling more effective forecasting.
+
+Brief Process Overview
+The process of exploring time series data follows a structured approach:
+
+1.Data Collection and Preparation – Ensuring proper timestamp formatting and handling missing values.
+2.Visualizing Time Series Data – Using plots to detect trends, seasonality, and anomalies.
+3.Identifying and Analyzing Trends – Examining long-term patterns and conducting statistical tests for stationarity.
+4.Removing Trends and Seasonality – Applying transformations such as differencing and rolling means to stabilize the dataset.
+5.Time Series Decomposition – Breaking down the data into trend, seasonal, and residual components.
+6.Feature Engineering and Model Preparation – Extracting time-based features and preparing data for forecasting.
+7.Applying Statistical Forecasting Models – Implementing methods like ARIMA and Exponential Smoothing for predictive analysis.
+
+Statistical Models in Time Series Analysis
+Unlike machine learning approaches, statistical models offer interpretable, robust solutions for time series forecasting. Autoregressive Integrated Moving Average (ARIMA) is a widely used model that combines autoregression, differencing, and moving averages to predict future values. Exponential Smoothing Methods (ETS models) are another essential approach, particularly useful for handling seasonality and trend components in a structured way. These statistical techniques provide reliable forecasting capabilities while maintaining transparency in the modeling process.
+
